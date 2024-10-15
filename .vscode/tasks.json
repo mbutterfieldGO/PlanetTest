@@ -20,6 +20,14 @@
         }
       }
     },
+    //Task to end application
+    //Be aware that this task will end ALL the tasks running in VS Code
+    {
+        "label": "end all",
+        "command": "echo ${input:terminate}",
+        "type": "shell",
+        "problemMatcher": []
+    },
     {
       "type": "npm",
       "script": "test",
@@ -38,5 +46,14 @@
         }
       }
     }
-  ]
+  ],
+    "inputs": [
+        //Input to pass the argument terminateAll to workbench.terminate
+        {
+            "id": "terminate",
+            "type": "command",
+            "command": "workbench.action.tasks.terminate",
+            "args": "terminateAll"
+        }
+    ]
 }

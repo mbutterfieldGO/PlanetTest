@@ -1,0 +1,40 @@
+<p>ocomponent works!</p>
+
+<input type="text" [(ngModel)]="newname" (ngModelChange)="onNameChange($event)" />
+
+<h1>SW Character</h1>
+<!-- <div *ngIf="(activity$ | async) as SWCharacter; else loading"> -->
+  <!-- <ul>
+    <li *ngFor="let character of activity$ | async; index as i">
+      {{ i + 1 }}. {{ character.name }}
+    </li>
+  </ul> -->
+<!-- </div> -->
+<!-- <ul>
+  <li *ngFor="let pizza of pizzas$ | async; index as i">
+    {{ i + 1 }}. {{ pizza.name }}
+  </li>
+</ul> -->
+
+<!-- Working -->
+<!-- <div *ngIf="(activity$ | async) as test; else loading">
+  past test loading
+  <ul>
+    <div *ngFor="let t of test">
+      <li>{{ t.name }}</li>
+    </div>
+  </ul>
+</div> -->
+
+<!-- Working -->
+<div *ngIf="(activity$ | async) as test; else loading">
+  <ul>
+    <div *ngFor="let t of (activity$ | async)">
+      <li>{{ t.name }}</li>
+    </div>
+  </ul>
+</div>
+  
+<ng-template #loading>
+  <p>Loading...</p>
+</ng-template>
