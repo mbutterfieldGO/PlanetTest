@@ -12,5 +12,5 @@ import { OComponentComponent } from './ocomponent/ocomponent.component';
   styleUrl: './app.component.css'
 })
 export class AppComponent {
-  title = 'PlanetTest';
+  title = 'PlanetTest orbiting';
 }
