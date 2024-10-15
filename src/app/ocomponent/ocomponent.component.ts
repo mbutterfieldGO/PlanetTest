@@ -28,6 +28,7 @@ export class OComponentComponent implements OnInit {
    newname: string = '';
    //characters: SWRoot = { count: 0, next: '', previous: '', results: [] };
    activity$: Observable<Result[]> = new Observable<Result[]>();
+   activity_type2$: Observable<Result[]> = new Observable<Result[]>();
    pizzas$: Observable<Pizza[]> = new Observable<Pizza[]>();
 
     constructor(private dataService: DataServiceService) {
@@ -42,8 +43,18 @@ export class OComponentComponent implements OnInit {
       // working
       this.activity$ =  this.dataService.getData().pipe(map((x: any) => x.results));//.tap(console.log));
 
-    // var x =  this.dataService.getData().pipe(filter((x: any) => x.results.name === 'Luke Skywalker')).subscribe((data) => {  console.log(data); });  
-     var x =  this.dataService.getData().pipe(filter((x: any) => x.results.name !== "Luke Skywalker")).subscribe((data) => {  console.log(data); });  
+      // this.activity_type2$ =  this.dataService.getData().pipe(map((x: any) => x.results)
+      //                                                        ,filter(x => x.results.name === "Darth Vader"));
+      this.activity_type2$ =  this.dataService.getData().pipe(map((x: any) => x.results.filter((x: any) => x.name === "Darth Vader")));
+
+      // const example = source.pipe(filter(num => num % 2 === 0));
+      // const subscribe = example.subscribe(val => console.log(`Even number: ${val}`));
+
+      // var x =  this.dataService.getData().pipe(filter((x: any) => x.results.name !== "Luke Skywalker")).subscribe((data) => { 
+      //   console.log("luke?"); 
+      //   console.log(data); 
+      //   console.log("luke2?"); 
+      // });  
 
       // demo
       // var xx =  this.dataService.getData().subscribe((data) => {
@@ -69,5 +80,6 @@ export class OComponentComponent implements OnInit {
    onNameChange($event: any) {
      console.log(`new name: ${$event.target.value}`);
      this.nameChange.emit($event.target.value);
+     console.log(`new name local property: ${this.newname}`);
    }
 }

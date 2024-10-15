@@ -34,7 +34,17 @@
     </div>
   </ul>
 </div>
-  
+
+Next List
+
+<div *ngIf="(activity_type2$ | async) as test2; else loading">
+  <ul>
+    <div *ngFor="let t of (activity_type2$ | async)">
+      <li>{{ t.name }}</li>
+    </div>
+  </ul>
+</div>
+
 <ng-template #loading>
   <p>Loading...</p>
 </ng-template>
